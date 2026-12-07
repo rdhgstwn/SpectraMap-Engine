@@ -129,9 +129,9 @@ var langElems = [];
 
 var TXT = {
   EN: {
-    title: 'EE SPECTRAL EXPLORATION',
+    title: 'SPECTRAMAP-ENGINE',
     h1: '1 — AREA OF INTEREST (AOI)',
-    h2: '2 — UPLOAD ASSETS (Shapefile/Raster)',
+    h2: '2 — LOAD GEE ASSET (Vector AOI)',
     h3: '3 — SENSOR & DATE RANGE',
     h4: '4 — SPECTRAL CALCULATOR',
     h5: '5 — COLOUR PALETTE',
@@ -140,13 +140,15 @@ var TXT = {
     h8: '8 — EXPORT & DIRECT DOWNLOAD',
     hStat: 'AREA STATISTICS',
     hLeg: 'LEGEND',
+    btnCharts: '📊 CHARTS',
+    btnClose: '✖ Close',
     lblGuideAOI: 'Use the drawing tools below to define an AOI.',
     btnPoly: '⬟ Polygon',
     btnRect: '⬛ Rectangle',
     btnClear: '🗑 Clear Area',
-    lblAssetGuide: 'Paste GEE Asset ID below to use as AOI boundary.',
+    lblAssetGuide: 'Enter a GEE Asset folder path to list FeatureCollection boundaries.',
     lblAsset: 'Or Select Asset from Folder:',
-    phFolder: 'Asset Folder Path',
+    phFolder: 'Asset folder path (e.g., projects/your-project/assets/folder)',
     selEmpty: '-- Search folder first --',
     btnSearch: '🔍 Search',
     btnLoad: '⬆ Load Asset',
@@ -173,8 +175,8 @@ var TXT = {
     lblScale: 'Export Scale:',
     lblCRS: 'CRS:',
     btnExport: '⬇ SEND TO TASKS & GET LINK',
-    lblGuideExp: 'NOTE: Direct links limit size to ~32MB. For larger areas, check the Tasks tab.',
-    statusWait: '✔ Waiting for input...',
+    lblGuideExp: 'NOTE: Direct links are limited to ~32MB. In Code Editor, larger areas are sent to the Tasks tab.',
+    statusWait: '✔ Waiting for AOI input...',
     noRender: 'Run analysis to see charts.',
     calcProg: 'Calculating charts...',
     calcFailed: 'Calculation Failed',
@@ -185,9 +187,9 @@ var TXT = {
     vAxisHa: 'Hectares'
   },
   ID: {
-    title: 'EKSPLORASI SPEKTRAL EE',
+    title: 'SPECTRAMAP-ENGINE',
     h1: '1 — AREA OF INTEREST (AOI)',
-    h2: '2 — UNGGAH ASSET (Shapefile/Raster)',
+    h2: '2 — MUAT ASSET GEE (Vektor AOI)',
     h3: '3 — SENSOR & RENTANG WAKTU',
     h4: '4 — KALKULATOR SPEKTRAL',
     h5: '5 — PALET WARNA',
@@ -196,13 +198,15 @@ var TXT = {
     h8: '8 — EKSPOR TASKS & UNDUH',
     hStat: 'STATISTIK AREA & GRAFIK',
     hLeg: 'LEGENDA',
+    btnCharts: '📊 GRAFIK',
+    btnClose: '✖ Tutup',
     lblGuideAOI: 'Gunakan alat gambar di bawah untuk membuat AOI.',
     btnPoly: '⬟ Poligon',
     btnRect: '⬛ Kotak',
     btnClear: '🗑 Bersihkan',
-    lblAssetGuide: 'Pilih Asset GEE dari folder untuk digunakan sebagai AOI.',
+    lblAssetGuide: 'Masukkan path folder Asset GEE untuk memuat batas FeatureCollection.',
     lblAsset: 'Cari dari Folder Asset:',
-    phFolder: 'Path Folder Asset (cth: projects/ee...)',
+    phFolder: 'Path folder asset (cth: projects/proyek-anda/assets/folder)',
     selEmpty: '-- Cari folder dahulu --',
     btnSearch: '🔍 Cari',
     btnLoad: '⬆ Load Asset',
@@ -229,7 +233,7 @@ var TXT = {
     lblScale: 'Skala Unduh:',
     lblCRS: 'CRS:',
     btnExport: '⬇ KIRIM TASKS & BUAT LINK',
-    lblGuideExp: 'CATATAN: Tautan langsung dibatasi ~32MB. Gunakan tab Tasks jika area terlalu luas.',
+    lblGuideExp: 'CATATAN: Tautan langsung dibatasi ~32MB. Di Code Editor, area lebih luas dikirim ke tab Tasks.',
     statusWait: '✔ Menunggu input area...',
     noRender: 'Jalankan analisis untuk melihat grafik.',
     calcProg: 'Menghitung grafik...',
@@ -278,13 +282,13 @@ var statusLabel = ui.Label(TXT[LANG].statusWait, { fontSize: '10px', color: '#cc
 var leftControl = ui.Panel({ layout: ui.Panel.Layout.flow('horizontal'), widgets: [btnToggleLeft, statusLabel], style: { position: 'top-left', padding: '0', backgroundColor: '00000000' } });
 
 // Tombol Toggle Kanan (Grafik)
-var btnToggleRight = ui.Button({ label: '📊 GRAFIK', style: { margin: '0', fontSize: '11px', fontWeight: 'bold' },
+var btnToggleRight = T('btnCharts', 'button', ui.Button({ label: TXT[LANG].btnCharts, style: { margin: '0', fontSize: '11px', fontWeight: 'bold' },
   onClick: function() { var s = rightPanel.style().get('shown'); rightPanel.style().set('shown', !s); if (!s) leftPanel.style().set('shown', false); }
-});
+}));
 var rightControl = ui.Panel({ widgets: [btnToggleRight], style: { position: 'top-right', padding: '0', backgroundColor: '00000000' } });
 
-var btnCloseLeft = ui.Button({ label: '✖ Tutup (Close)', style: { stretch: 'horizontal', color: '#cc0000', margin: '0 0 6px 0', fontSize:'11px' }, onClick: function() { leftPanel.style().set('shown', false); } });
-var btnCloseRight = ui.Button({ label: '✖ Tutup (Close)', style: { stretch: 'horizontal', color: '#cc0000', margin: '0 0 6px 0', fontSize:'11px' }, onClick: function() { rightPanel.style().set('shown', false); } });
+var btnCloseLeft = T('btnClose', 'button', ui.Button({ label: TXT[LANG].btnClose, style: { stretch: 'horizontal', color: '#cc0000', margin: '0 0 6px 0', fontSize:'11px' }, onClick: function() { leftPanel.style().set('shown', false); } }));
+var btnCloseRight = T('btnClose', 'button', ui.Button({ label: TXT[LANG].btnClose, style: { stretch: 'horizontal', color: '#cc0000', margin: '0 0 6px 0', fontSize:'11px' }, onClick: function() { rightPanel.style().set('shown', false); } }));
 
 // Memasukkan UI ke Peta
 mainMap.add(leftControl);
@@ -333,8 +337,9 @@ function switchLang(l) {
      selAssetList.setValue(TXT[LANG]['selEmpty']);
   }
   if (statusLabel.getValue() === TXT['ID']['statusWait'] || statusLabel.getValue() === TXT['EN']['statusWait']) {
-    statusBox(LANG === 'EN' ? '✔ Waiting for AOI input...' : '✔ Menunggu input area...', false);
+    statusBox(TXT[LANG].statusWait, false);
   }
+  activePaletteLabel.setValue((LANG === 'EN' ? 'Active Palette: ' : 'Palet Aktif: ') + STATE.selectedPalette);
   if (STATE.rawImage) {
     var pArr = PALETTES[STATE.selectedPalette].slice();
     if (chkReverse.getValue()) pArr.reverse();
@@ -380,10 +385,10 @@ drawingTools.onDraw(ui.util.debounce(function() {
 }, 500));
 leftPanel.add(sep());
 
-// 2. UPLOAD ASSETS
+// 2. LOAD GEE ASSETS
 leftPanel.add(hdr('h2'));
 leftPanel.add(lbl('lblAssetGuide', '10px', '#000000'));
-var inpFolderId = inp('phFolder', 'projects/ee-rdhgstwnn18/assets/EE_EXPLORATION');
+var inpFolderId = inp('phFolder', '');
 var selAssetList = selBox([TXT[LANG]['selEmpty']], TXT[LANG]['selEmpty']);
 var btnCariAsset = btn('btnSearch', function() {
   var folderId = inpFolderId.getValue().replace(/['"]/g, '').trim(); 
@@ -397,7 +402,7 @@ var btnCariAsset = btn('btnSearch', function() {
         var t = String(item.type).toUpperCase();
         if (t === 'TABLE' || t === 'FEATURECOLLECTION' || t === 'FEATURE_COLLECTION') { items.push(item.id); }
       });
-      if(items.length === 0) { statusBox(LANG === 'EN' ? '⚠ No SHP found.' : '⚠ Tidak ada SHP.', true); return; }
+      if(items.length === 0) { statusBox(LANG === 'EN' ? '⚠ No vector assets found.' : '⚠ Tidak ada asset vektor.', true); return; }
       selAssetList.items().reset(items); selAssetList.setValue(items[0]);
       statusBox(LANG === 'EN' ? '✔ Found ' + items.length + ' assets.' : '✔ Ditemukan ' + items.length + ' asset.', false);
     } else { statusBox(LANG === 'EN' ? '⚠ Folder empty.' : '⚠ Folder kosong.', true); }
@@ -582,7 +587,8 @@ function calculateAreaAndChart() {
   var classified = ee.Image(0).where(finalImg.lt(b1), 1).where(finalImg.gte(b1).and(finalImg.lt(b2)), 2).where(finalImg.gte(b2).and(finalImg.lt(b3)), 3).where(finalImg.gte(b3).and(finalImg.lt(b4)), 4).where(finalImg.gte(b4), 5).updateMask(finalImg.mask());
   var areaImg = ee.Image.pixelArea().addBands(classified);
 
-  areaImg.reduceRegion({ reducer: ee.Reducer.sum().group({ groupField: 1, groupName: 'class' }), geometry: STATE.roi.geometry(), scale: 10, maxPixels: 1e13
+  var areaScale = (STATE.sData && STATE.sData.scaleType === 'L89') ? 30 : 10;
+  areaImg.reduceRegion({ reducer: ee.Reducer.sum().group({ groupField: 1, groupName: 'class' }), geometry: STATE.roi.geometry(), scale: areaScale, maxPixels: 1e13
   }).evaluate(function(res, err) {
      if (err || !res || !res.groups) { STATE.chartData = null; statBox.clear(); statBox.add(lblD(TXT[LANG].calcFailed, '11px', '#cc0000', true)); return; }
      STATE.chartData = res.groups; drawCharts(); 
@@ -626,8 +632,14 @@ function resolveAlias(alias, sData) { return sData.map[alias] || alias; }
 function resolveEquation(eq, sData) { var aliasOrder = ['SWIR2','SWIR1','NIR2','NIR','RE3','RE2','RE1','R','G','B']; aliasOrder.forEach(function(a) { eq = eq.replace(new RegExp('\\b' + a + '\\b', 'g'), resolveAlias(a, sData) || a); }); return eq; }
 function getExprForIndex(idxKey) { var sData = SENSORS[selSensor.getValue()]; return resolveEquation(INDICES_LOGIC[idxKey].eq, sData); }
 
-function rebuildNumpad() {
+function getAvailableIndexKeys(sData) {
+  var hasRedEdge = !!(sData && sData.map && sData.map.RE1 && sData.map.RE2);
+  return idxKeys.filter(function(k) { return !INDICES_LOGIC[k].redEdge || hasRedEdge; });
+}
+
+function rebuildNumpad(availKeys) {
   numpadGrid.clear(); var sData = SENSORS[selSensor.getValue()]; var mathBtns = ['+','-','*','/','(',')','^','sqrt(','**']; var ctrlBtns = [' DEL ',' CLR '];
+  var keysToShow = availKeys || getAvailableIndexKeys(sData);
   var p1 = ui.Panel({layout: ui.Panel.Layout.flow('horizontal', {wrap:true}), style:{backgroundColor:'00000000', margin:'0'}});
   var p2 = ui.Panel({layout: ui.Panel.Layout.flow('horizontal', {wrap:true}), style:{backgroundColor:'00000000', margin:'0', maxHeight:'120px'}});
   mathBtns.concat(sData.bands).concat(ctrlBtns).forEach(function(l) {
@@ -636,8 +648,20 @@ function rebuildNumpad() {
       onClick: function() { var v = inpExpr.getValue() || ''; if (l===' CLR ') inpExpr.setValue(''); else if (l===' DEL ') inpExpr.setValue(v.slice(0,-1)); else inpExpr.setValue(v + l); }
     }));
   });
-  idxKeys.forEach(function(idx) { p2.add(ui.Button({ label: idx, style: { margin:'1px', padding:'0', fontSize:'10px', color:'#000' }, onClick: function() { var v = inpExpr.getValue() || ''; var eq = getExprForIndex(idx); inpExpr.setValue(v + '(' + eq + ')'); } })); });
+  keysToShow.forEach(function(idx) { p2.add(ui.Button({ label: idx, style: { margin:'1px', padding:'0', fontSize:'10px', color:'#000' }, onClick: function() { var v = inpExpr.getValue() || ''; var eq = getExprForIndex(idx); inpExpr.setValue(v + '(' + eq + ')'); } })); });
   numpadGrid.add(p1); numpadGrid.add(lbl('lblQuick', '10px', '#000')); numpadGrid.add(p2);
+}
+
+function updateSelectedIndexDetails() {
+  var sData = SENSORS[selSensor.getValue()];
+  var selKey = selIdx.getValue();
+  if (selKey && INDICES_LOGIC[selKey]) {
+    var logic = INDICES_LOGIC[selKey];
+    lblIdxDesc.setValue(logic.label); // Menampilkan deskripsi panjang di bawahnya
+    var b1 = resolveAlias(logic.b1, sData); var b2 = resolveAlias(logic.b2, sData);
+    if (sData.bands.indexOf(b1) > -1) selND1.setValue(b1); if (sData.bands.indexOf(b2) > -1) selND2.setValue(b2);
+    inpExpr.setValue(getExprForIndex(selKey));
+  }
 }
 
 function updateBandsAndFormulas() {
@@ -645,23 +669,21 @@ function updateBandsAndFormulas() {
   selND1.items().reset(sData.bands); selND2.items().reset(sData.bands);
   if (c1 && sData.bands.indexOf(c1) > -1) selND1.setValue(c1); else selND1.setValue(sData.bands[0]);
   if (c2 && sData.bands.indexOf(c2) > -1) selND2.setValue(c2); else selND2.setValue(sData.bands[1]);
-  if (sData.scaleType === 'S2') { selMaskMethod.items().reset(['Cloud Score+ (CS+)', 'SCL — ESA', 'QA60 — Bitmask']); selMaskMethod.setValue('Cloud Score+ (CS+)'); } 
+  if (sData.scaleType === 'S2') { selMaskMethod.items().reset(['Cloud Score+ (CS+)', 'SCL — ESA', 'QA60 — Bitmask']); selMaskMethod.setValue('Cloud Score+ (CS+)'); }
   else { selMaskMethod.items().reset(['QA_PIXEL — Landsat']); selMaskMethod.setValue('QA_PIXEL — Landsat'); }
-  rebuildNumpad();
-  
-  var selKey = selIdx.getValue();
-  if (selKey && INDICES_LOGIC[selKey]) {
-    var logic = INDICES_LOGIC[selKey];
-    lblIdxDesc.setValue(logic.label); // Menampilkan deskripsi panjang di bawahnya
-    var b1 = resolveAlias(logic.b1, sData); var b2 = resolveAlias(logic.b2, sData); 
-    if (sData.bands.indexOf(b1) > -1) selND1.setValue(b1); if (sData.bands.indexOf(b2) > -1) selND2.setValue(b2); 
-    inpExpr.setValue(getExprForIndex(selKey)); 
-  }
+
+  var availKeys = getAvailableIndexKeys(sData);
+  var curIdx = selIdx.getValue();
+  selIdx.items().reset(availKeys);
+  selIdx.setValue(curIdx && availKeys.indexOf(curIdx) > -1 ? curIdx : availKeys[0], false);
+
+  rebuildNumpad(availKeys);
+  updateSelectedIndexDetails();
 }
 
 function updateCalcUI() { var m = selCalcMode.getValue().charAt(0); panelMode1.style().set('shown', m === '1'); panelMode2.style().set('shown', m === '2'); panelMode3.style().set('shown', m === '3'); }
 selSensor.onChange(function() { updateBandsAndFormulas(); statusBox(LANG === 'EN' ? '✔ Sensor changed.' : '✔ Sensor diubah.', false); });
-selIdx.onChange(function() { updateBandsAndFormulas(); }); selCalcMode.onChange(updateCalcUI); updateBandsAndFormulas(); updateCalcUI();
+selIdx.onChange(function() { updateSelectedIndexDetails(); }); selCalcMode.onChange(updateCalcUI); updateBandsAndFormulas(); updateCalcUI();
 
 function maskS2_QA60(image) { var qa = image.select('QA60'); return image.updateMask( qa.bitwiseAnd(1 << 10).eq(0).and(qa.bitwiseAnd(1 << 11).eq(0)) ); }
 function maskL89(image) { var qa = image.select('QA_PIXEL'); return image.updateMask( qa.bitwiseAnd(1<<1).eq(0).and(qa.bitwiseAnd(1<<2).eq(0)).and(qa.bitwiseAnd(1<<3).eq(0)).and(qa.bitwiseAnd(1<<4).eq(0)) ); }
@@ -671,7 +693,10 @@ function computeIndexLogic(img) {
   var mode = selCalcMode.getValue().charAt(0);
   if (mode === '1') {
     var matchKey = selIdx.getValue();
-    if (!matchKey || !INDICES_LOGIC[matchKey]) throw new Error('Index not found'); 
+    if (!matchKey || !INDICES_LOGIC[matchKey]) throw new Error('Index not found');
+    if (INDICES_LOGIC[matchKey].redEdge && (!sData.map.RE1 || !sData.map.RE2)) {
+      throw new Error('Red-Edge indices require Sentinel-2.');
+    }
     var eq = resolveEquation(INDICES_LOGIC[matchKey].eq, sData).replace(/\*\*/g,'**').replace(/\^/g,'**'); return img.expression(eq, bMap);
   } else if (mode === '2') { return img.normalizedDifference([selND1.getValue(), selND2.getValue()]);
   } else if (mode === '3') { var expr = inpExpr.getValue().replace(/\^/g,'**'); return img.expression(expr, bMap); }
@@ -762,14 +787,29 @@ function exportAndDownload() {
   var folder = inpExportFolder.getValue() || 'GEE_Exports'; var scale = parseInt(selExportScale.getValue(), 10) || 10;
   var crsString = selExportCRS.getValue() || 'EPSG:4326'; var crs = crsString.split(' ')[0]; var dest = selExportDest.getValue(); var roiGeom = STATE.roi.geometry();
 
-  if (dest === 'Google Drive') { Export.image.toDrive({ image: STATE.rawImage, description: taskName, folder: folder, fileNamePrefix: fileName, region: roiGeom, scale: scale, crs: crs, maxPixels: 1e13, fileFormat: 'GeoTIFF' }); } 
-  else { var assetPath = folder.replace(/\/$/, '') + '/' + taskName; Export.image.toAsset({ image: STATE.rawImage, description: taskName, assetId: assetPath, region: roiGeom, scale: scale, crs: crs, maxPixels: 1e13 }); }
+  var taskQueued = false;
+  try {
+    if (typeof Export !== 'undefined' && Export.image) {
+      if (dest === 'Google Drive') { Export.image.toDrive({ image: STATE.rawImage, description: taskName, folder: folder, fileNamePrefix: fileName, region: roiGeom, scale: scale, crs: crs, maxPixels: 1e13, fileFormat: 'GeoTIFF' }); }
+      else { var assetPath = folder.replace(/\/$/, '') + '/' + taskName; Export.image.toAsset({ image: STATE.rawImage, description: taskName, assetId: assetPath, region: roiGeom, scale: scale, crs: crs, maxPixels: 1e13 }); }
+      taskQueued = true;
+    }
+  } catch (e) {
+    taskQueued = false;
+  }
 
   STATE.rawImage.getDownloadURL({ name: fileName, bands: [STATE.layerName], region: roiGeom, scale: scale, crs: crs, format: 'GEO_TIFF'
   }, function(url, err) {
-     if (err) { statusBox('⚠ Task sent, Link Error: ' + err, true); } 
-     else {
-       statusBox(LANG === 'EN' ? '✔ Task queued & Link ready!' : '✔ Task terkirim & Tautan siap!', false);
+     if (err) {
+       var errPrefix = taskQueued
+         ? (LANG === 'EN' ? '⚠ Task queued, direct link failed: ' : '⚠ Task terkirim, tautan gagal: ')
+         : (LANG === 'EN' ? '⚠ Direct link failed (area may exceed ~32MB): ' : '⚠ Tautan gagal (area mungkin melebihi ~32MB): ');
+       statusBox(errPrefix + err, true);
+     } else {
+       var okMsg = taskQueued
+         ? (LANG === 'EN' ? '✔ Task queued & Link ready!' : '✔ Task terkirim & Tautan siap!')
+         : (LANG === 'EN' ? '✔ Download link ready!' : '✔ Tautan unduh siap!');
+       statusBox(okMsg, false);
        linkPanel.clear();
        linkPanel.add(ui.Label({ value: LANG === 'EN' ? '⬇ DOWNLOAD TIFF' : '⬇ UNDUH TIFF', targetUrl: url, style: { color: '#0055ff', fontWeight: 'bold', margin: '4px 0', fontSize: '13px', backgroundColor: '00000000' } }));
      }
