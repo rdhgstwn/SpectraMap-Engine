@@ -4,6 +4,14 @@ An interactive Google Earth Engine (GEE) WebGIS application for multi-sensor spe
 
 **Live App:** https://ee-rdhgstwnn18.projects.earthengine.app/view/spectramap-engine
 
+## Preview
+
+### Rendered NDVI Analysis & Area Statistics
+![SpectraMap-Engine NDVI analysis and area statistics](docs/preview-analysis.png)
+
+### Workspace & Tools Panel
+![SpectraMap-Engine tools panel and satellite map](docs/preview-tools.png)
+
 ## Features
 
 - **Multi-Sensor Surface Reflectance**: Processes Sentinel-2 SR, Landsat 8 SR, and Landsat 9 SR with reflectance scaling and median compositing.
@@ -71,9 +79,12 @@ Requires an active [Google Earth Engine](https://earthengine.google.com/) accoun
 
 ```text
 SpectraMap-Engine/
-├── app.js          # Single-file Google Earth Engine JavaScript application
-├── LICENSE         # MIT License
-└── README.md       # Project documentation
+├── app.js                  # Single-file Google Earth Engine JavaScript application
+├── docs/
+│   ├── preview-analysis.png
+│   └── preview-tools.png
+├── LICENSE                 # MIT License
+└── README.md               # Project documentation
 ```
 
 ## License

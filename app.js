@@ -616,7 +616,7 @@ function drawCharts() {
   }
 
   statBox.add(sep());
-  statBox.add(ui.Panel([ lblD(TXT[LANG].totalArea, '11px', '#000', true), lblD(totalArea.toFixed(2) + ' Ha', '11px', '#000', true) ], ui.Panel.Layout.flow('horizontal'), {margin:'0', backgroundColor: '00000000'}));
+  statBox.add(ui.Panel([ lblD(TXT[LANG].totalArea, '11px', '#000', true), lblD(totalArea.toFixed(2) + ' Ha', '11px', '#000', true, {margin: '3px 0 3px 4px'}) ], ui.Panel.Layout.flow('horizontal'), {margin:'0', backgroundColor: '00000000'}));
   statBox.add(sep());
 
   if(totalArea > 0) {
@@ -674,8 +674,10 @@ function updateBandsAndFormulas() {
 
   var availKeys = getAvailableIndexKeys(sData);
   var curIdx = selIdx.getValue();
+  var nextIdx = (curIdx && availKeys.indexOf(curIdx) > -1) ? curIdx : availKeys[0];
   selIdx.items().reset(availKeys);
-  selIdx.setValue(curIdx && availKeys.indexOf(curIdx) > -1 ? curIdx : availKeys[0], false);
+  selIdx.setValue(null, false);
+  selIdx.setValue(nextIdx, false);
 
   rebuildNumpad(availKeys);
   updateSelectedIndexDetails();
