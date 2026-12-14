@@ -1,38 +1,52 @@
 # SpectraMap-Engine
 
-An interactive Google Earth Engine (GEE) WebGIS application for multi-sensor spectral index calculation, live thresholding, area statistics, and GeoTIFF export on desktop and mobile screens.
+<p>
+  <img src="https://img.shields.io/badge/Google_Earth_Engine-4285F4?style=flat&logo=googleearthengine&logoColor=FFFFFF" alt="Google Earth Engine" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=1D1D1F" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/41_Spectral_Indices-047857?style=flat" alt="41 Spectral Indices" />
+  <img src="https://img.shields.io/badge/S2_%7C_Landsat_5--9_%7C_MODIS-B45309?style=flat" alt="Multi-Sensor Optical" />
+  <img src="https://img.shields.io/badge/Bilingual-EN_%2F_ID-1D4ED8?style=flat" alt="Bilingual EN/ID" />
+  <img src="https://img.shields.io/badge/License-MIT-334155?style=flat" alt="MIT License" />
+</p>
 
-**Live App:** https://ee-rdhgstwnn18.projects.earthengine.app/view/spectramap-engine
+Multi-sensor **Google Earth Engine (GEE)** application for computing **41 built-in spectral indices**, custom **Normalized Difference** ratios, and arbitrary **Raster Calculator** expressions across **1984–2026 (`10 m` to `500 m`)**, complete with 26 palettes, live thresholding, pixel inspection, zonal charts, and GeoTIFF export.
 
-## Preview
+**[Open Live GEE App](https://ee-rdhgstwnn18.projects.earthengine.app/view/spectramap-engine)** · **[Portfolio (rdhgstwn.vercel.app)](https://rdhgstwn.vercel.app)**
 
-### Rendered NDVI Analysis & Area Statistics
-![SpectraMap-Engine NDVI analysis and area statistics](docs/preview-analysis.png)
+![SpectraMap-Engine NDVI Analysis & Charts](assets/preview.png)
 
-### Workspace & Tools Panel
-![SpectraMap-Engine tools panel and satellite map](docs/preview-tools.png)
+*Live GEE App showing Sentinel-2 10 m NDVI (2024, 34 scenes) over Kota Bogor (FAO GAUL 2025) with KPIs, 5-bin area breakdown, and interactive Column + Donut charts.*
 
-## Features
+---
 
-- **Multi-Sensor Surface Reflectance**: Processes Sentinel-2 SR, Landsat 8 SR, and Landsat 9 SR with reflectance scaling and median compositing.
-- **Cloud Masking**: Offers Cloud Score+ (`CS+`), ESA Scene Classification Layer (`SCL`), and `QA60` for Sentinel-2, plus `QA_PIXEL` bitmasking for Landsat 8 and 9.
-- **Three Spectral Calculator Modes**:
-  1. **Ready-to-Use Indices**: 41 built-in spectral indices (35 multi-sensor indices and 6 Sentinel-2 Red-Edge indices).
-  2. **Normalized Difference**: Computes `(Band A - Band B) / (Band A + Band B)` from any two sensor bands.
-  3. **Raster Calculator**: Evaluates custom band expressions using an interactive keypad and quick-insert index buttons.
-- **Flexible Area of Interest (AOI)**: Draw a polygon or rectangle on the map, or load a `FeatureCollection` boundary from an accessible GEE Asset folder.
-- **Palettes & Live Thresholding**: Includes 26 color palettes with palette reversal, auto min-max stretch, an optional True Color layer, and live pixel masking via lower-bound slider or min-max range.
-- **Area Statistics & Charts**: Divides the rendered index into five equal intervals and calculates area in hectares (10 m for Sentinel-2, 30 m for Landsat 8/9) with interactive column and pie charts.
-- **Export & Direct Download**: Creates instant GeoTIFF download links (~32 MB limit) and queues Google Drive or GEE Asset export tasks in the GEE Code Editor.
-- **Bilingual UI**: Switch between English (`EN`) and Bahasa Indonesia (`ID`) from the top of the tools menu.
+## Supported Multi-Sensor Catalog (1984–2026)
 
-## Supported Datasets
+| Sensor | GEE Collection ID | Native Scale | Temporal Span | Cloud Masking | Supported Indices |
+| :--- | :--- | :---: | :---: | :--- | :---: |
+| **Sentinel-2 SR Harmonized** | `COPERNICUS/S2_SR_HARMONIZED` | `10 m` | `2017–2026` | Cloud Score+ (`CS+`), ESA `SCL`, `QA60` | **41** *(incl. 6 Red-Edge)* |
+| **Landsat 8 & 9 SR** *(C2 T1 L2)* | `LANDSAT/LC08/C02/T1_L2`, `LC09` | `30 m` | `2013–2026` | `QA_PIXEL` bits 1–4 | **35** |
+| **Landsat 5 & 7 Historical** *(C2 T1 L2)* | `LANDSAT/LT05/C02/T1_L2`, `LE07` | `30 m` | `1984–2022` | `QA_PIXEL` bits 1, 3, 4 | **35** |
+| **MODIS Terra 8-Day SR** | `MODIS/061/MOD09A1` | `500 m` | `2000–2026` | `StateQA` clear cloud & shadow bits | **35** |
 
-| Sensor | GEE Collection ID | Cloud Masking Options | Area Stats Scale |
-| :--- | :--- | :--- | :--- |
-| Sentinel-2 SR | `COPERNICUS/S2_SR_HARMONIZED` | Cloud Score+ (`GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED`), SCL, QA60 | 10 m |
-| Landsat 8 SR | `LANDSAT/LC08/C02/T1_L2` | `QA_PIXEL` bitmask | 30 m |
-| Landsat 9 SR | `LANDSAT/LC09/C02/T1_L2` | `QA_PIXEL` bitmask | 30 m |
+---
+
+## Key Capabilities
+
+- **Modern Multi-Source AOI Boundaries:**
+  - **FAO GAUL 2025** (`FAO/GAUL/2025/level0..2`) — latest UN/FAO global boundaries.
+  - **geoBoundaries v6.0.0** (`WM/geoLab/geoBoundaries/600/ADM0..ADM2`) — open-license boundaries reflecting modern provincial and regency splits.
+  - **FAO GAUL 2015** (`FAO/GAUL/2015/level0..2`) — legacy compatibility fallback.
+  - **Personal GEE Asset** folder scanner + interactive Polygon and Rectangle drawing tools.
+- **Three Spectral Calculator Modes:**
+  1. **Ready-Use Index (41 Indices):** One-click selection with automatic sensor band alias resolution.
+  2. **Normalized Difference:** Compute `(A − B) / (A + B)` from any two native bands of the active sensor.
+  3. **Custom Raster Calculator:** Build arbitrary band expressions using the interactive operator/band keypad and quick-insert formula buttons.
+- **26 Scientific Palettes & Live Thresholding:** Visual gradient picker with instant palette reversal plus 1-criterion (lower bound) and 2-criteria (min/max range) live pixel masking.
+- **KPIs, Click-to-Inspect & 5-Bin Area Analytics:** Computes Mean, Min/Max, Total Area (`Ha`), Image Count, Native Scale, click-anywhere pixel sampling, and Column + Donut distribution charts.
+- **Dual Export & Direct GeoTIFF Download:** Generates instant GeoTIFF download links (~32 MB limit) and queues Google Drive or GEE Asset export tasks when run in the GEE Code Editor.
+- **Bilingual Graphite Pro UI (`EN` / `ID`):** Unified three-pane card workspace with top-left status HUD and top-right language/analytics toolbar.
+
+---
 
 ## Built-in Spectral Indices (41)
 
@@ -46,47 +60,34 @@ An interactive Google Earth Engine (GEE) WebGIS application for multi-sensor spe
 
 </details>
 
-## Usage
+---
 
-### Option 1: Open the Published GEE App
+## How to Run
 
-Open [SpectraMap-Engine on Earth Engine Apps](https://ee-rdhgstwnn18.projects.earthengine.app/view/spectramap-engine) in any desktop or mobile browser. You can view maps, compute charts, and download GeoTIFFs under the direct-link size limit without a Google Earth Engine account.
+### Option 1 — Live Earth Engine App (No Account Needed)
+Open **[ee-rdhgstwnn18.projects.earthengine.app/view/spectramap-engine](https://ee-rdhgstwnn18.projects.earthengine.app/view/spectramap-engine)** in your browser.
 
-### Option 2: Run in Google Earth Engine Code Editor
+### Option 2 — GEE Code Editor (Full Tasks Export & Private Assets)
+1. Copy [`spectramap-engine.js`](./spectramap-engine.js) into [code.earthengine.google.com](https://code.earthengine.google.com/) and click **Run**.
+2. Load or draw an AOI, pick a sensor (`Sentinel-2 10m`, `Landsat 5–9 30m`, or `MODIS 500m`) and date range.
+3. Choose an index mode, click **Compute & Render Map**, adjust palettes/thresholds, and queue exports or generate a direct GeoTIFF link.
 
-Requires an active [Google Earth Engine](https://earthengine.google.com/) account.
-
-1. Copy the contents of [`app.js`](app.js).
-2. Open the [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
-3. Paste the script into a new file and click **Run**.
-
-### Basic Workflow
-
-1. **Define an AOI**: Draw a polygon or rectangle, or enter a GEE Asset folder path and load a `FeatureCollection`.
-2. **Select Sensor & Date Range**: Pick a sensor, set start and end dates (`YYYY-MM-DD`), adjust maximum cloud cover, and pick a cloud masking method.
-3. **Configure Spectral Calculation**: Choose a ready-to-use index, two bands for normalized difference, or a custom expression.
-4. **Style & Threshold**: Select a color palette and apply optional lower-bound or range thresholding.
-5. **Run & Inspect**: Click **RUN & RENDER MAP** to display the layer, legend, and area breakdown charts.
-6. **Export**: Pick export scale and CRS, then click **SEND TO TASKS & GET LINK** to generate a direct GeoTIFF download link (and queue a Drive/Asset task when running in the Code Editor).
-
-## Notes & Limitations
-
-- **GEE Apps vs. Code Editor Exports**: Published GEE Apps support direct GeoTIFF downloads up to ~32 MB. Larger regions require running `app.js` inside the GEE Code Editor to export via the **Tasks** tab (Google Drive or GEE Asset).
-- **Red-Edge Indices**: Red-Edge indices (`NDREI`, `RENDVI`, `CIRE`, `MCARI`, `MTCI`, `mRE_SR`) appear only when you select **Sentinel-2 SR**.
-- **Asset Loader**: The folder search filters for vector `FeatureCollection` (`Table`) assets readable by the signed-in account (or publicly shared assets).
+---
 
 ## Repository Structure
 
 ```text
 SpectraMap-Engine/
-├── app.js                  # Single-file Google Earth Engine JavaScript application
-├── docs/
-│   ├── preview-analysis.png
-│   └── preview-tools.png
+├── .gitignore              # Excludes local rasters, shapefiles, and secrets
 ├── LICENSE                 # MIT License
-└── README.md               # Project documentation
+├── README.md               # Sensor catalog, index reference, and usage guide
+├── assets/
+│   └── preview.png         # Live GEE App screenshot
+└── spectramap-engine.js    # Complete GEE App source code (strict ES5)
 ```
 
-## License
+---
 
-This project is licensed under the [MIT License](LICENSE).
+## License & Author
+
+Licensed under the [MIT License](./LICENSE) — built by **Ridho Gustiawan** ([Portfolio](https://rdhgstwn.vercel.app) · [GitHub](https://github.com/rdhgstwn) · [LinkedIn](https://www.linkedin.com/in/rdhgstwn)).
