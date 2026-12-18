@@ -1,6 +1,6 @@
 // =============================================================================
 // SpectraMap-Engine (Google Earth Engine App) — v2.0 Multi-Sensor
-// Author : Ridho Gustiawan (https://rdhgstwn.vercel.app | https://github.com/rdhgstwn)
+// Author : Ridho Gustiawan (https://rdhgstwn.my.id | https://github.com/rdhgstwn)
 // License: MIT
 //
 // Multi-sensor spectral index analysis engine (1984–2026) featuring:
@@ -806,7 +806,7 @@ var authorRow = ui.Panel([
       margin: '0 8px 0 0',
       backgroundColor: '#00000000'
     },
-    'https://rdhgstwn.vercel.app'
+    'https://rdhgstwn.my.id'
   ),
   ui.Label(
     'GitHub',

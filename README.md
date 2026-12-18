@@ -11,7 +11,7 @@
 
 Multi-sensor **Google Earth Engine (GEE)** application for computing **41 built-in spectral indices**, custom **Normalized Difference** ratios, and arbitrary **Raster Calculator** expressions across **1984–2026 (`10 m` to `500 m`)**, complete with 26 palettes, live thresholding, pixel inspection, zonal charts, and GeoTIFF export.
 
-**[Open Live GEE App](https://ee-rdhgstwnn18.projects.earthengine.app/view/spectramap-engine)** · **[Portfolio (rdhgstwn.vercel.app)](https://rdhgstwn.vercel.app)**
+**[Open Live GEE App](https://ee-rdhgstwnn18.projects.earthengine.app/view/spectramap-engine)** · **[Portfolio (rdhgstwn.my.id)](https://rdhgstwn.my.id)**
 
 ![SpectraMap-Engine NDVI Analysis & Charts](assets/preview.png)
 
@@ -90,4 +90,4 @@ SpectraMap-Engine/
 
 ## License & Author
 
-Licensed under the [MIT License](./LICENSE) — built by **Ridho Gustiawan** ([Portfolio](https://rdhgstwn.vercel.app) · [GitHub](https://github.com/rdhgstwn) · [LinkedIn](https://www.linkedin.com/in/rdhgstwn)).
+Licensed under the [MIT License](./LICENSE) — built by **Ridho Gustiawan** ([Portfolio](https://rdhgstwn.my.id) · [GitHub](https://github.com/rdhgstwn) · [LinkedIn](https://www.linkedin.com/in/rdhgstwn)).
